@@ -11,7 +11,7 @@ async function requireUsers(ids: string[], db: Queryable = pool): Promise<void> 
   if (missing.length > 0) throw notFound(`User not found: ${missing.join(', ')}`);
 }
 
-/** Every chat and message operation goes through this check first. */
+/** Every operation done by a user inside a chat goes through this check first. */
 export async function requireMember(
   chatId: string,
   userId: string,
